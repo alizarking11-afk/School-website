@@ -108,9 +108,9 @@ function checkManagerPassword() {
     const password = document.getElementById("managerPassword").value;
 
     if (password === "manager123") {
-        sessionStorage.setItem("userRole", "manager");
-        window.location.href = "index.html";
-    } else {
+    sessionStorage.setItem("userRole", "manager");
+    window.location.href = "index.html";
+}else {
         alert("رمز عبور مدیر اشتباه است!");
     }
 }
