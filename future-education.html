@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش و آینده روشن</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="science-page">
+
+<header class="header">
+    <div class="logo">🎓 آموزش و آینده روشن</div>
+    <nav class="menu">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="#intro">معرفی</a>
+        <a href="#history">تاریخچه آموزش</a>
+        <a href="#methods">روش‌های یادگیری</a>
+        <a href="#future">آینده آموزش</a>
+    </nav>
+</header>
+
+<section class="science-hero">
+    <h2>آموزش؛ مسیر ساختن آینده</h2>
+    <p>
+        آموزش به ما کمک می‌کند جهان را بهتر بشناسیم،
+        مهارت‌های تازه یاد بگیریم و برای ساختن آینده‌ای بهتر آماده شویم.
+    </p>
+</section>
+<!-- شروع بخش تصویر آموزش -->
+<section class="image-section">
+    <img src="education.png" alt="کلاس هوشمند و آموزش مدرن">
+    <p>نگاهی به آینده آموزش و یادگیری</p>
+</section>
+<!-- پایان بخش تصویر آموزش -->
+<section class="science-section" id="intro">
+    <h2>آموزش چیست؟</h2>
+    <p>
+        آموزش فرایندی است که در آن انسان‌ها دانش، مهارت و تجربه کسب می‌کنند.
+        مدرسه یکی از مهم‌ترین مکان‌های یادگیری است و به دانش‌آموزان کمک می‌کند
+        علاوه بر درس‌های علمی، همکاری، تفکر و حل مسئله را نیز یاد بگیرند.
+    </p>
+</section>
+
+<section class="science-section" id="history">
+    <h2>نگاهی به تاریخچه آموزش</h2>
+    <p>
+        آموزش از گذشته‌های دور وجود داشته است. در ابتدا دانش و مهارت‌ها بیشتر
+        از راه تجربه و آموزش مستقیم بزرگ‌ترها منتقل می‌شدند. با گذشت زمان،
+        مدرسه‌ها و مراکز آموزشی شکل گرفتند و کتاب‌ها و روش‌های نوین یادگیری
+        گسترش پیدا کردند. امروزه فناوری و اینترنت نیز نقش مهمی در آموزش دارند.
+    </p>
+</section>
+
+<section class="science-section" id="methods">
+    <h2>روش‌های یادگیری</h2>
+    <div class="science-cards">
+        <div class="science-card">
+            <h3>📚 مطالعه و کتاب‌خوانی</h3>
+            <p>مطالعه کتاب‌ها و منابع آموزشی به افزایش دانش و اطلاعات کمک می‌کند.</p>
+        </div>
+
+        <div class="science-card">
+            <h3>🔬 یادگیری عملی</h3>
+            <p>آزمایش، ساخت وسایل و انجام پروژه‌ها باعث درک بهتر مطالب می‌شود.</p>
+        </div>
+
+        <div class="science-card">
+            <h3>💻 آموزش دیجیتال</h3>
+            <p>رایانه و اینترنت امکان دسترسی به منابع و کلاس‌های آموزشی را فراهم می‌کنند.</p>
+        </div>
+
+        <div class="science-card">
+            <h3>🤝 کار گروهی</h3>
+            <p>همکاری با دیگران مهارت ارتباط، مسئولیت‌پذیری و حل مسئله را تقویت می‌کند.</p>
+        </div>
+    </div>
+</section>
+
+<section class="science-section" id="future">
+    <h2>آینده آموزش</h2>
+    <p>
+        در آینده، فناوری‌هایی مانند هوش مصنوعی، واقعیت مجازی و ابزارهای
+        هوشمند می‌توانند روش‌های آموزش را تغییر دهند. با این حال،
+        معلم، خلاقیت، پرسشگری و تلاش دانش‌آموزان همچنان نقش مهمی در یادگیری دارند.
+    </p>
+</section>
+
+<footer class="science-footer">
+    مدرسه شهدای صنعت هسته‌ای بوشهر
+    <br>
+    آموزش امروز، ساختن فردا
+</footer>
+<script>
+const role = sessionStorage.getItem("userRole") || "guest";
+
+function loadSettings() {
+    const theme = localStorage.getItem("siteTheme_" + role);
+    const accent = localStorage.getItem("siteAccent_" + role);
+    const fontSize = localStorage.getItem("siteFontSize_" + role);
+
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    document.body.style.removeProperty("--main-accent");
+
+    if (accent) {
+        document.body.style.setProperty("--main-accent", accent);
+    }
+
+    document.body.style.fontSize = fontSize || "16px";
+}
+
+loadSettings();
+</script>
+</body>
+</html>

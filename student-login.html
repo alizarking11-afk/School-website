@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود دانش‌آموز | مدرسه صنعت هسته‌ای بوشهر</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .student-login {
+            width: 100%;
+            max-width: 430px;
+            padding: 45px 35px;
+            text-align: center;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(25px);
+            border: 1px solid white;
+            border-radius: 28px;
+            box-shadow: 0 15px 45px rgba(30,100,160,0.13);
+        }
+
+        .student-icon {
+            font-size: 55px;
+        }
+
+        .student-login h1 {
+            color: #174875;
+            font-size: 27px;
+            margin: 20px 0 10px;
+        }
+
+        .student-login p {
+            color: #647b91;
+            line-height: 2;
+        }
+
+        .student-login input {
+            width: 100%;
+            padding: 15px;
+            margin: 25px 0 15px;
+            border: 1px solid #c9dced;
+            border-radius: 12px;
+            outline: none;
+            font-family: Tahoma;
+            font-size: 14px;
+        }
+
+        .student-login input:focus {
+            border-color: #1685d4;
+        }
+
+        .student-login button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(120deg,#1685d4,#1760a8);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #1760a8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="student-login">
+
+        <div class="student-icon">🎓</div>
+
+        <h1>ورود دانش‌آموز</h1>
+
+        <p>به سامانه آموزشی مدرسه خوش آمدید.</p>
+
+        <input
+            type="password"
+            placeholder="رمز عبور دانش‌آموزان"
+            id="studentPassword"
+        >
+
+        <button type="button" onclick="checkStudentPassword()">
+    ورود به سامانه
+</button>
+
+        <a href="login.html" class="back-link">
+            بازگشت به صفحه ورود
+        </a>
+
+    </div>
+<script>
+function checkStudentPassword() {
+    const password = document.getElementById("studentPassword").value;
+
+    if (password === "student123") {
+        sessionStorage.setItem("userRole", "student");
+        window.location.href = "index.html";
+    } else {
+        alert("رمز عبور اشتباه است!");
+    }
+}
+</script>
+</body>
+</html>

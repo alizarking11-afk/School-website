@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت مدرسه</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            padding: 25px;
+        }
+
+        .admin-container {
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .admin-header, .admin-card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid white;
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(30,100,160,0.10);
+            margin-bottom: 25px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1, h2 {
+            color: #174875;
+        }
+
+        .admin-header p, .admin-card p {
+            color: #647b91;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #c9dced;
+            border-radius: 12px;
+            font-family: Tahoma;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(120deg,#1685d4,#1760a8);
+            color: white;
+            font-family: Tahoma;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .news-item {
+            background: white;
+            border: 1px solid #dceaf5;
+            border-radius: 15px;
+            padding: 18px;
+            margin-top: 15px;
+        }
+
+        .news-item h3 {
+            color: #174875;
+            
+        }
+.news-item p {
+    color: #66839b;
+    font-size: 19px;
+    line-height: 2.2;
+    font-weight: bold;
+    margin-top: 12px;
+}
+.news-item h3 {
+    display: inline-block;
+    background: rgba(22, 133, 212, 0.12);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin: 0 0 12px;
+    color: #174875;
+    font-size: 21px;
+}
+        .delete-button {
+            background: #d94343;
+        }
+
+        .edit-button {
+            background: #e49a25;
+        }
+
+        .back-link {
+            color: #1760a8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <header class="admin-header">
+        <div>
+            <h1>🛡️ پنل مدیریت مدرسه</h1>
+            <p>مدیریت اخبار و اطلاعیه‌های مدرسه</p>
+        </div>
+
+        <a href="login.html" class="back-link">خروج از پنل</a>
+    </header>
+
+    <section class="admin-card">
+        <h2>📰 افزودن خبر جدید</h2>
+
+        <input id="newsTitle" type="text"
+               placeholder="عنوان خبر را وارد کنید">
+
+        <textarea id="newsText"
+                  placeholder="متن خبر را وارد کنید"></textarea>
+
+        <button onclick="saveNews()">انتشار خبر</button>
+    </section>
+
+    <section class="admin-card">
+        <h2>📋 مدیریت اخبار</h2>
+        <div id="newsList"></div>
+    </section>
+
+</div>
+
+<script>
+    let news = JSON.parse(localStorage.getItem("schoolNews") || "[]");
+    let editingIndex = -1;
+
+    function saveNews() {
+        const title = document.getElementById("newsTitle").value.trim();
+        const text = document.getElementById("newsText").value.trim();
+
+        if (!title || !text) {
+            alert("لطفاً عنوان و متن خبر را وارد کنید.");
+            return;
+        }
+
+        const item = { title, text };
+
+        if (editingIndex === -1) {
+            news.unshift(item);
+        } else {
+            news[editingIndex] = item;
+            editingIndex = -1;
+        }
+
+        localStorage.setItem("schoolNews", JSON.stringify(news));
+
+        document.getElementById("newsTitle").value = "";
+        document.getElementById("newsText").value = "";
+
+        showNews();
+    }
+
+    function showNews() {
+        const list = document.getElementById("newsList");
+        list.innerHTML = "";
+
+        if (news.length === 0) {
+            list.innerHTML = "<p>هنوز خبری ثبت نشده است.</p>";
+            return;
+        }
+
+        news.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.className = "news-item";
+
+            const heading = document.createElement("h3");
+            heading.textContent = item.title;
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = item.text;
+
+            const editButton = document.createElement("button");
+            editButton.className = "edit-button";
+            editButton.textContent = "ویرایش";
+            editButton.onclick = () => editNews(index);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-button";
+            deleteButton.textContent = "حذف";
+            deleteButton.onclick = () => deleteNews(index);
+
+            card.append(heading, paragraph, editButton, deleteButton);
+            list.appendChild(card);
+        });
+    }
+
+    function editNews(index) {
+        document.getElementById("newsTitle").value = news[index].title;
+        document.getElementById("newsText").value = news[index].text;
+        editingIndex = index;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteNews(index) {
+        if (confirm("آیا از حذف این خبر مطمئن هستید؟")) {
+            news.splice(index, 1);
+            localStorage.setItem("schoolNews", JSON.stringify(news));
+            showNews();
+        }
+    }
+
+    showNews();
+</script>
+
+</body>
+</html>

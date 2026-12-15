@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود مدیر | مدرسه صنعت هسته‌ای بوشهر</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .manager-login {
+            width: 100%;
+            max-width: 430px;
+            padding: 45px 35px;
+            text-align: center;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(25px);
+            border: 1px solid white;
+            border-radius: 28px;
+            box-shadow: 0 15px 45px rgba(30,100,160,0.13);
+        }
+
+        .manager-icon {
+            font-size: 55px;
+        }
+
+        .manager-login h1 {
+            color: #174875;
+            font-size: 27px;
+            margin: 20px 0 10px;
+        }
+
+        .manager-login p {
+            color: #647b91;
+            line-height: 2;
+        }
+
+        .manager-login input {
+            width: 100%;
+            padding: 15px;
+            margin: 25px 0 15px;
+            border: 1px solid #c9dced;
+            border-radius: 12px;
+            outline: none;
+            font-family: Tahoma;
+            font-size: 14px;
+        }
+
+        .manager-login input:focus {
+            border-color: #1685d4;
+        }
+
+        .manager-login button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(120deg,#1685d4,#1760a8);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #1760a8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="manager-login">
+
+        <div class="manager-icon">🛡️</div>
+
+        <h1>ورود مدیر</h1>
+
+        <p>به پنل مدیریت مدرسه خوش آمدید.</p>
+
+        <input
+            type="password"
+            placeholder="رمز عبور مدیر"
+            id="managerPassword"
+        >
+
+        <button type="button" onclick="checkManagerPassword()">
+    ورود به پنل مدیریت
+</button>
+
+        <a href="login.html" class="back-link">
+            بازگشت به صفحه ورود
+        </a>
+
+    </div>
+<script>
+function checkManagerPassword() {
+    const password = document.getElementById("managerPassword").value;
+
+    if (password === "manager123") {
+        sessionStorage.setItem("userRole", "manager");
+        window.location.href = "index.html";
+    } else {
+        alert("رمز عبور مدیر اشتباه است!");
+    }
+}
+</script>
+</body>
+</html>

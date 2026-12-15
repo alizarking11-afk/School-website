@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود | مدرسه صنعت هسته‌ای بوشهر</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 850px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .login-container h1 {
+            color: #174875;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .login-subtitle {
+            color: #647b91;
+            margin-bottom: 40px;
+        }
+
+        .login-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .login-card {
+            padding: 40px 25px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.65);
+            backdrop-filter: blur(25px);
+            border: 1px solid white;
+            box-shadow: 0 12px 35px rgba(30,100,160,0.12);
+            transition: 0.3s;
+        }
+
+        .login-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .login-card .icon {
+            font-size: 48px;
+        }
+
+        .login-card h2 {
+            color: #174875;
+            margin: 15px 0;
+        }
+
+        .login-card p {
+            color: #647b91;
+            margin-bottom: 25px;
+        }
+
+        .login-card button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(120deg, #1685d4, #1760a8);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .login-note {
+            margin-top: 30px;
+            color: #647b91;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .login-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-logo">⚛️</div>
+
+    <h1>مدرسه صنعت هسته‌ای بوشهر</h1>
+
+    <p class="login-subtitle">
+        سامانه آموزشی و اطلاع‌رسانی مدرسه
+    </p>
+
+    <div class="login-options">
+
+        <div class="login-card">
+            <div class="icon">🛡️</div>
+            <h2>ورود مدیر</h2>
+            <p>مدیریت کامل سامانه مدرسه</p>
+            <button onclick="window.location.href='manager-login.html'">
+    ورود به پنل مدیر
+</button>
+        </div>
+
+        <div class="login-card">
+            <div class="icon">🎓</div>
+            <h2>ورود دانش‌آموز</h2>
+            <p>مشاهده اخبار و مطالب آموزشی</p>
+            <button onclick="window.location.href='student-login.html'">
+    ورود به پنل دانش‌آموز
+</button>
+        </div>
+
+    </div>
+
+    <div class="login-note">
+    <p>🔑 رمز ورود مدیر: <strong>manager123</strong></p>
+    <p>🎓 رمز ورود دانش‌آموز: <strong>student123</strong></p>
+</div>
+
+</div>
+<div id="loginBox" style="display:none; margin:25px auto; max-width:350px;">
+    <h3 id="loginTitle">ورود مدیر</h3>
+
+    <input
+        type="password"
+        id="managerPassword"
+        placeholder="رمز عبور را وارد کنید"
+        style="padding:12px; width:90%; border-radius:10px;"
+    >
+
+    <button onclick="checkManagerPassword()">
+        ورود
+    </button>
+
+    <p id="loginMessage"></p>
+</div>
+
+<script>
+function openLogin(type) {
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("loginTitle").textContent = "ورود مدیر";
+    document.getElementById("managerPassword").value = "";
+    document.getElementById("loginMessage").textContent = "";
+}
+</script>
+</body>
+</html>

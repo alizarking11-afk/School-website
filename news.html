@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اخبار و اطلاعیه‌های مدرسه</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 15px;
+    background: linear-gradient(135deg,#eaf5ff,#f7fbff);
+    font-family: Tahoma,Arial,sans-serif;
+    color: #174875;
+}
+
+.news-page {
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.news-header,
+.news-box {
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 12px 35px rgba(30,100,160,.09);
+    margin-bottom: 25px;
+}
+
+.news-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: #e5f3ff;
+    border-radius: 18px;
+    font-size: 30px;
+}
+
+h1,h2,h3 {
+    color: #174875;
+}
+
+.news-header h1 {
+    font-size: 25px;
+    margin: 0 0 10px;
+}
+
+.news-header p {
+    color: #7890a5;
+    margin: 0;
+    font-size: 13px;
+}
+
+.header-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.header-links a {
+    text-decoration: none;
+    color: #1760a8;
+    background: white;
+    padding: 12px 17px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(30,100,160,.07);
+    transition: .25s;
+    font-size: 13px;
+}
+
+.header-links a:hover {
+    background: #176bb5;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.section-title {
+    margin: 0 0 22px;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title::after {
+    content: "";
+    height: 3px;
+    width: 45px;
+    background: #2385d0;
+    border-radius: 10px;
+}
+
+#managerTools {
+    border-top: 4px solid #2385d0;
+}
+
+input,textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 9px 0;
+    border: 1px solid #d5e5f2;
+    border-radius: 13px;
+    background: #fbfdff;
+    font-family: Tahoma;
+    font-size: 14px;
+    outline: none;
+    transition: .25s;
+    color: #174875;
+}
+
+input:focus,textarea:focus {
+    border-color: #2385d0;
+    box-shadow: 0 0 0 3px rgba(35,133,208,.10);
+}
+
+textarea {
+    min-height: 145px;
+    resize: vertical;
+    line-height: 2;
+}
+
+.primary-button {
+    background: linear-gradient(120deg,#1685d4,#1760a8);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 25px;
+    font-family: Tahoma;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: .25s;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(22,96,168,.2);
+}
+
+.news-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.news-toolbar input {
+    max-width: 330px;
+    margin: 0;
+}
+
+.news-count {
+    color: #7890a5;
+    font-size: 13px;
+}
+
+#newsList {
+    display: grid;
+    gap: 16px;
+}
+
+.news-item {
+    position: relative;
+    background: white;
+    border: 1px solid #e0edf7;
+    border-radius: 17px;
+    padding: 22px;
+    padding-right: 27px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: .25s;
+    animation: appear .4s ease;
+}
+
+.news-item::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(#1685d4,#1760a8);
+}
+
+.news-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(30,100,160,.10);
+    border-color: #c5e0f5;
+}
+
+.news-item h3 {
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.news-date {
+    color: #8ba0b2;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.news-preview {
+    color: #647f96;
+    font-size: 14px;
+    line-height: 2.2;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.news-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.news-actions button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: Tahoma;
+    cursor: pointer;
+    color: white;
+    transition: .2s;
+}
+
+.news-actions button:hover {
+    transform: translateY(-2px);
+}
+
+.edit-button {
+    background: #e49a25;
+}
+
+.delete-button {
+    background: #d94343;
+}
+
+.empty-news {
+    text-align: center;
+    padding: 45px 15px;
+    color: #8499aa;
+    background: #f8fbfe;
+    border: 1px dashed #cbddeb;
+    border-radius: 17px;
+    line-height: 2.3;
+}
+
+.empty-news span {
+    display: block;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.news-details-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(12,40,65,.48);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+.news-details-overlay.active {
+    display: flex;
+}
+
+.news-details {
+    background: white;
+    width: 100%;
+    max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 23px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    position: relative;
+    animation: appear .25s ease;
+}
+
+.close-details {
+    position: absolute;
+    left: 18px;
+    top: 15px;
+    border: none;
+    background: #f0f5fa;
+    color: #56738d;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.detail-label {
+    display: inline-block;
+    background: #e8f4ff;
+    color: #1760a8;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.news-details h2 {
+    font-size: 23px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+.detail-date {
+    color: #8ba0b2;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.detail-divider {
+    height: 1px;
+    background: #e5edf4;
+    margin: 20px 0;
+}
+
+.detail-text {
+    color: #526f87;
+    line-height: 2.5;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    .news-header,.news-box {
+        padding: 20px;
+    }
+
+    .news-header h1 {
+        font-size: 20px;
+    }
+
+    .header-links {
+        width: 100%;
+    }
+
+    .header-links a {
+        flex: 1;
+        text-align: center;
+    }
+
+    .news-toolbar input {
+        max-width: none;
+    }
+
+    .news-details {
+        padding: 24px 20px;
+    }
+}
+/* حالت شب صفحه اخبار */
+body.dark-mode {
+    background: linear-gradient(135deg, #101c2b, #17283b) !important;
+    color: #e6edf5 !important;
+}
+
+body.dark-mode .news-header,
+body.dark-mode .news-box {
+    background: rgba(28,43,61,.96) !important;
+    border-color: #344b63 !important;
+    color: #e6edf5 !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #eaf4ff !important;
+}
+
+body.dark-mode .news-header p,
+body.dark-mode .news-count,
+body.dark-mode .news-date {
+    color: #aebfd0 !important;
+}
+
+body.dark-mode .header-icon {
+    background: #263d55 !important;
+}
+
+body.dark-mode .header-links a {
+    background: #263b52 !important;
+    color: #eaf4ff !important;
+}
+
+body.dark-mode .header-links a:hover {
+    background: var(--main-accent, #1760a8) !important;
+    color: white !important;
+}
+
+body.dark-mode .news-item {
+    background: #22354a !important;
+    border-color: #3a526c !important;
+}
+
+body.dark-mode .news-preview,
+body.dark-mode .detail-text {
+    color: #c4d2df !important;
+}
+
+body.dark-mode .empty-news {
+    background: #1b2c40 !important;
+    border-color: #49627d !important;
+    color: #bdcddd !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea {
+    background: #263b52 !important;
+    color: white !important;
+    border-color: #49627d !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #a9bbce !important;
+}
+
+body.dark-mode .news-details {
+    background: #1c2b3d !important;
+    color: #eaf4ff !important;
+}
+
+body.dark-mode .close-details {
+    background: #30445c !important;
+    color: white !important;
+}
+
+body.dark-mode .detail-label {
+    background: #263f59 !important;
+    color: #c8e4ff !important;
+}
+
+body.dark-mode .detail-divider {
+    background: #3a5068 !important;
+}
+
+/* رنگ انتخابی کاربر */
+.primary-button {
+    background: var(--main-accent, #1760a8) !important;
+}
+
+.news-item::before {
+    background: var(--main-accent, #1760a8) !important;
+}
+
+.section-title::after {
+    background: var(--main-accent, #1760a8) !important;
+}
+
+.detail-label {
+    color: var(--main-accent, #1760a8);
+}
+/* اصلاح پس‌زمینه پنجره جزئیات خبر */
+body.dark-mode #newsDetailsPanel .news-details {
+    background: #1c2b3d !important;
+    color: #e6edf5 !important;
+    border: 1px solid #49627d !important;
+}
+
+body.dark-mode #newsDetailsPanel .detail-text {
+    background: #263b52 !important;
+    color: #e6edf5 !important;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+body.dark-mode #newsDetailsPanel .detail-date {
+    color: #a9c5df !important;
+}
+
+body.dark-mode #newsDetailsPanel .detail-label {
+    background: #263f59 !important;
+    color: #8bc7ff !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="news-page">
+
+    <header class="news-header">
+        <div class="header-title">
+            <div class="header-icon">📰</div>
+            <div>
+                <h1>اخبار و اطلاعیه‌های مدرسه</h1>
+                <p>همیشه از تازه‌ترین اتفاقات مدرسه باخبر باشید.</p>
+            </div>
+        </div>
+
+        <div class="header-links">
+            <a href="index.html">🏠 صفحه اصلی</a>
+            <a href="login.html">خروج از پنل</a>
+        </div>
+    </header>
+
+    <section class="news-box" id="managerTools">
+        <h2 class="section-title">✍️ افزودن خبر جدید</h2>
+
+        <input id="newsTitle" type="text"
+               placeholder="عنوان خبر را وارد کنید">
+
+        <textarea id="newsText"
+                  placeholder="متن کامل خبر را وارد کنید"></textarea>
+
+        <button class="primary-button" id="saveButton"
+                onclick="saveNews()">انتشار خبر</button>
+    </section>
+
+    <section class="news-box">
+        <h2 class="section-title">📢 آخرین اخبار مدرسه</h2>
+
+        <div class="news-toolbar">
+            <input id="newsSearch" type="search"
+                   placeholder="🔍 جست‌وجو در اخبار..."
+                   oninput="showNews()">
+
+            <span class="news-count" id="newsCount"></span>
+        </div>
+
+        <div id="newsList"></div>
+    </section>
+
+</div>
+
+<div id="newsDetailsPanel" class="news-details-overlay"
+     onclick="if(event.target === this) closeNewsPanel()">
+
+    <div class="news-details">
+        <button class="close-details"
+                onclick="closeNewsPanel()">×</button>
+
+        <div class="detail-label">📰 جزئیات خبر</div>
+        <h2 id="detailNewsTitle"></h2>
+        <p id="detailNewsDate" class="detail-date"></p>
+        <div class="detail-divider"></div>
+        <p id="detailNewsText" class="detail-text"></p>
+    </div>
+
+</div>
+
+<script>
+let news = JSON.parse(localStorage.getItem("schoolNews") || "[]");
+let editingIndex = -1;
+
+const role = sessionStorage.getItem("userRole");
+// تنظیمات اختصاصی هر نقش
+function getSettingsKey(name) {
+    return name + "_" + (role || "guest");
+}
+
+function setTheme(theme) {
+    document.body.classList.toggle("dark-mode", theme === "dark");
+    localStorage.setItem(getSettingsKey("siteTheme"), theme);
+}
+
+function setAccent(color) {
+    document.body.style.setProperty("--main-accent", color);
+    localStorage.setItem(getSettingsKey("siteAccent"), color);
+}
+
+function setFontSize(size) {
+    document.body.style.fontSize = size;
+    localStorage.setItem(getSettingsKey("siteFontSize"), size);
+}
+
+function loadSettings() {
+    const theme = localStorage.getItem(getSettingsKey("siteTheme"));
+    const accent = localStorage.getItem(getSettingsKey("siteAccent"));
+    const fontSize = localStorage.getItem(getSettingsKey("siteFontSize"));
+
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    document.body.style.removeProperty("--main-accent");
+
+    if (accent) {
+        document.body.style.setProperty("--main-accent", accent);
+    }
+
+    document.body.style.fontSize = fontSize || "16px";
+}
+
+loadSettings();
+if (role !== "manager") {
+    document.getElementById("managerTools").style.display = "none";
+}
+
+function saveNews() {
+    const title = document.getElementById("newsTitle").value.trim();
+    const text = document.getElementById("newsText").value.trim();
+
+    if (!title || !text) {
+        alert("لطفاً عنوان و متن خبر را وارد کنید.");
+        return;
+    }
+
+    const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    }).format(new Date());
+
+    if (editingIndex === -1) {
+        news.unshift({ title, text, date });
+    } else {
+        const oldDate = news[editingIndex].date || date;
+        news[editingIndex] = { title, text, date: oldDate };
+        editingIndex = -1;
+        document.getElementById("saveButton").textContent = "انتشار خبر";
+    }
+
+    localStorage.setItem("schoolNews", JSON.stringify(news));
+
+    document.getElementById("newsTitle").value = "";
+    document.getElementById("newsText").value = "";
+
+    showNews();
+}
+
+function showNews() {
+    const list = document.getElementById("newsList");
+    const search = document.getElementById("newsSearch").value.trim().toLowerCase();
+
+    list.innerHTML = "";
+
+    const filteredNews = news
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) =>
+            item.title.toLowerCase().includes(search) ||
+            item.text.toLowerCase().includes(search)
+        );
+
+    document.getElementById("newsCount").textContent =
+        `${filteredNews.length} خبر`;
+
+    if (filteredNews.length === 0) {
+        list.innerHTML = `
+            <div class="empty-news">
+                <span>📰</span>
+                ${news.length === 0
+                    ? "هنوز خبری منتشر نشده است."
+                    : "خبری با این عبارت پیدا نشد."}
+            </div>
+        `;
+        return;
+    }
+
+    filteredNews.forEach(({ item, index }) => {
+        const card = document.createElement("article");
+        card.className = "news-item";
+        card.addEventListener("click", () => openNewsPanel(item));
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+
+        const date = document.createElement("div");
+        date.className = "news-date";
+        date.textContent = "📅 " + (item.date || "تاریخ ثبت نشده");
+
+        const paragraph = document.createElement("p");
+        paragraph.className = "news-preview";
+        paragraph.textContent = item.text.length > 180
+            ? item.text.substring(0, 180) + "..."
+            : item.text;
+
+        card.append(heading, date, paragraph);
+
+        if (role === "manager") {
+            const actions = document.createElement("div");
+            actions.className = "news-actions";
+
+            const editButton = document.createElement("button");
+            editButton.className = "edit-button";
+            editButton.textContent = "✏️ ویرایش";
+            editButton.onclick = (event) => {
+                event.stopPropagation();
+                editNews(index);
+            };
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-button";
+            deleteButton.textContent = "🗑️ حذف";
+            deleteButton.onclick = (event) => {
+                event.stopPropagation();
+                deleteNews(index);
+            };
+
+            actions.append(editButton, deleteButton);
+            card.appendChild(actions);
+        }
+
+        list.appendChild(card);
+    });
+}
+
+function editNews(index) {
+    document.getElementById("newsTitle").value = news[index].title;
+    document.getElementById("newsText").value = news[index].text;
+
+    editingIndex = index;
+    document.getElementById("saveButton").textContent = "ذخیره تغییرات";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteNews(index) {
+    if (!confirm("آیا از حذف این خبر مطمئن هستید؟")) return;
+
+    news.splice(index, 1);
+    localStorage.setItem("schoolNews", JSON.stringify(news));
+
+    closeNewsPanel();
+    showNews();
+}
+
+function openNewsPanel(item) {
+    document.getElementById("detailNewsTitle").textContent = item.title;
+    document.getElementById("detailNewsText").textContent = item.text;
+    document.getElementById("detailNewsDate").textContent =
+        "📅 تاریخ انتشار: " + (item.date || "نامشخص");
+
+    document.getElementById("newsDetailsPanel").classList.add("active");
+}
+
+function closeNewsPanel() {
+    document.getElementById("newsDetailsPanel").classList.remove("active");
+}
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeNewsPanel();
+});
+
+showNews();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,414 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسه صنعت هسته‌ای بوشهر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="managerPanel" style="display:none; margin:15px auto; max-width:1466px; padding:0 20px;">
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:15px;
+        padding:20px 25px;
+        background:rgba(255,255,255,0.75);
+        backdrop-filter:blur(20px);
+        border:1px solid white;
+        border-radius:20px;
+        box-shadow:0 8px 25px rgba(30,100,160,0.10);
+    ">
+        <div>
+            <h2 id="panelTitle" style="color:#174875; margin:0 0 8px;">
+                پنل کاربری
+            </h2>
+            <p id="panelWelcome" style="color:#647b91; margin:0;">
+                خوش آمدید
+            </p>
+        </div>
+
+        <button onclick="logout()" style="
+            padding:12px 22px;
+            background:#1760a8;
+            color:white;
+            border:none;
+            border-radius:12px;
+            font-family:Tahoma;
+            cursor:pointer;
+        ">
+            خروج از حساب
+        </button>
+    </div>
+</div>
+
+    <header class="header">
+        <div class="logo">⚛️ مدرسه صنعت هسته‌ای بوشهر</div>
+
+        
+<nav class="menu">
+    <a href="#">صفحه اصلی</a>
+    <a href="#about">درباره مدرسه</a>
+    <a href="#education">آموزش</a>
+    <a href="#news">اخبار</a>
+    <a href="#contact">ارتباط با ما</a>
+    <button class="settings-button" onclick="toggleSettings()">
+    ⚙️ تنظیمات
+</button>
+</nav>
+
+    </header>
+<div class="settings-overlay" id="settingsOverlay" onclick="toggleSettings()"></div>
+
+<div class="settings-panel" id="settingsPanel">
+    <div class="settings-header">
+        <h2>⚙️ تنظیمات سایت</h2>
+        <button onclick="toggleSettings()">✕</button>
+    </div>
+
+    <div class="setting-item">
+        <h3>🌙 حالت نمایش</h3>
+        <button onclick="setTheme('light')">☀️ حالت روز</button>
+        <button onclick="setTheme('dark')">🌙 حالت شب</button>
+    </div>
+
+    
+
+    <div class="setting-item">
+        <h3>🔤 اندازه نوشته‌ها</h3>
+        <button onclick="setFontSize('14px')">کوچک</button>
+        <button onclick="setFontSize('16px')">متوسط</button>
+        <button onclick="setFontSize('18px')">بزرگ</button>
+    </div>
+
+    <button class="reset-settings" onclick="resetSettings()">
+        ♻️ بازگرداندن تنظیمات اولیه
+    </button>
+</div>
+    <main>
+        
+<section class="hero">
+
+    <div class="hero-content">
+        <span class="tag">آموزش، فناوری، آینده</span>
+
+        <h1>
+            به مدرسه صنعت هسته‌ای بوشهر خوش آمدید
+        </h1>
+
+        <p>
+            جایی برای یادگیری، خلاقیت و ساختن آینده‌ای روشن‌تر.
+        </p>
+
+        <a href="about.html" class="main-button">
+    بیشتر بدانید
+</a>
+        
+    </div>
+
+    <div class="hero-image">
+        <img src="school.jpg" alt="ساختمان مدرسه صنعت هسته‌ای بوشهر">
+    </div>
+
+</section>
+
+
+<section class="about-section" id="about">
+    <div class="about-content">
+        <span class="tag-about">آشنایی با مدرسه</span>
+
+        <h2>درباره مدرسه صنعت هسته‌ای بوشهر</h2>
+
+        <p>
+            به وب‌سایت مدرسه صنعت هسته‌ای بوشهر خوش آمدید.
+            در این بخش می‌توانید با مدرسه، فعالیت‌ها،
+            برنامه‌های آموزشی و امکانات آن بیشتر آشنا شوید.
+        </p>
+
+        <a href="#contact" class="about-button">
+            ارتباط با ما
+        </a>
+    </div>
+
+</section>
+<section class="education-section" id="education">
+    <div class="education-heading">
+        <span>مسیر یادگیری</span>
+        <h2>بخش آموزش مدرسه</h2>
+        <p>با زمینه‌های آموزشی و علمی مدرسه آشنا شوید.</p>
+    </div>
+
+    <div class="education-container">
+
+        
+<a href="nuclear-science.html" class="education-card">
+    <span>⚛️</span>
+    <h3>علوم هسته‌ای و آزمایشگاه</h3>
+    <p>آشنایی با دنیای اتم‌ها و فناوری هسته‌ای</p>
+</a>
+
+
+        <a href="technology.html" class="education-card">
+    <span>💻</span>
+    <h3>علم، فناوری و مهندسی</h3>
+    <p>آشنایی با فناوری‌های نوین، مهندسی و کاربردهای علم در زندگی.</p>
+</a>
+
+        <a href="future-education.html" class="education-card">
+    <span>🎓</span>
+    <h3>آموزش و آینده روشن</h3>
+    <p>نقش آموزش در پرورش استعدادها و ساختن آینده‌ای بهتر.</p>
+</a>
+
+    </div>
+</section>
+    </main>
+
+<section class="news-section" id="news">
+
+    <div class="news-heading">
+        <span>باخبر بمانید</span>
+        <h2>آخرین اخبار و اطلاعیه‌ها</h2>
+        <p>جدیدترین مطالب و اطلاعیه‌های مدرسه</p>
+    </div>
+
+
+
+    <div class="news-container">
+
+    <a href="news.html" class="news-card">
+        <div class="news-icon">📰</div>
+        <h3>اخبار مدرسه</h3>
+        <p>اخبار و اتفاقات مدرسه</p>
+    </a>
+
+    
+
+    <a href="events.html" class="news-card">
+        <div class="news-icon">📅</div>
+        <h3>برنامه‌ها و رویدادها</h3>
+        <p>برنامه‌ها و رویدادهای مدرسه</p>
+    </a>
+
+</div>
+
+    
+
+</section>
+
+    
+<footer class="contact-section" id="contact">
+
+    <div class="contact-heading">
+        <span>با ما در ارتباط باشید</span>
+        <h2>ارتباط با مدرسه</h2>
+        <p>برای پرسش، پیشنهاد و دریافت اطلاعات بیشتر با ما در ارتباط باشید.</p>
+    </div>
+
+    <div class="contact-container">
+
+    <div class="contact-card">
+        <span>📍</span>
+        <h3>نشانی مدرسه</h3>
+        <p>نشانی دقیق مدرسه به‌زودی اضافه می‌شود.</p>
+    </div>
+
+    <div class="contact-card">
+        <span>📞</span>
+        <h3>شماره تماس</h3>
+        <p>شماره تماس مدرسه به‌زودی اضافه می‌شود.</p>
+    </div>
+
+    <div class="contact-card">
+        <span>✉️</span>
+        <h3>ایمیل مدرسه</h3>
+        <p>ایمیل رسمی مدرسه به‌زودی اضافه می‌شود.</p>
+    </div>
+
+</div>
+
+    
+<div id="studentContactForm" class="contact-form-box">
+    <h2>ارسال پیام به مدرسه</h2>
+    <p>پیام یا پیشنهاد خود را برای ما بنویسید.</p>
+
+    <form onsubmit="sendContactMessage(event)">
+        <input type="text" placeholder="نام شما" required>
+        <input type="email" placeholder="ایمیل شما" required>
+        <input type="text" placeholder="موضوع پیام" required>
+        <textarea placeholder="متن پیام شما..." required></textarea>
+        <button type="submit">ارسال پیام</button>
+    </form>
+</div>
+
+<div id="managerInbox" class="contact-form-box" style="display:none;">
+    <h2>📩 صندوق پیام‌های دریافتی</h2>
+    <p>پیام‌های ارسال‌شده توسط دانش‌آموزان</p>
+    <p id="newMessagesCount"></p>
+    <a href="manager-messages.html" class="main-button">
+        مشاهده صفحه کامل پیام‌ها
+    </a>
+</div>
+
+
+    <p class="copyright">
+        © تمامی حقوق محفوظ است.
+    </p>
+
+</footer>
+
+<script>
+    
+
+const role = sessionStorage.getItem("userRole");
+
+const managerPanel = document.getElementById("managerPanel");
+const newsAdminTools = document.getElementById("newsAdminTools");
+
+if (role === "manager") {
+    managerPanel.style.display = "block";
+    document.getElementById("panelTitle").textContent = "🛡️ پنل مدیریت مدرسه";
+    document.getElementById("panelWelcome").textContent = "خوش آمدید، مدیر مدرسه";
+} else if (role === "student") {
+    managerPanel.style.display = "block";
+    document.getElementById("panelTitle").textContent = "🎓 پنل دانش‌آموز";
+    document.getElementById("panelWelcome").textContent = "خوش آمدید، دانش‌آموز عزیز";
+} else {
+    managerPanel.style.display = "none";
+}
+
+let news = JSON.parse(localStorage.getItem("schoolNews") || "[]");
+let editingIndex = -1;
+
+
+
+function logout() {
+    sessionStorage.removeItem("userRole");
+    window.location.href = "login.html";
+}
+function sendContactMessage(event) {
+    event.preventDefault();
+
+    const form = event.target;
+
+    const message = {
+        id: Date.now(),
+        name: form.querySelector('input[type="text"]').value,
+        email: form.querySelector('input[type="email"]').value,
+        subject: form.querySelectorAll('input[type="text"]')[1].value,
+        text: form.querySelector('textarea').value,
+        date: new Date().toLocaleString('fa-IR')
+    };
+
+    let messages = JSON.parse(
+        localStorage.getItem("schoolMessages") || "[]"
+    );
+
+    messages.push(message);
+
+    localStorage.setItem(
+        "schoolMessages",
+        JSON.stringify(messages)
+    );
+
+    alert("پیام شما ثبت شد.");
+
+    form.reset();
+}
+
+if (role === "manager") {
+    document.getElementById("studentContactForm").style.display = "none";
+    document.getElementById("managerInbox").style.display = "block";
+
+    let messages = JSON.parse(localStorage.getItem("schoolMessages") || "[]");
+    let lastSeenId = Number(localStorage.getItem("lastSeenMessageId") || 0);
+
+    let newMessages = messages.filter(message => message.id && message.id > lastSeenId);
+
+    const count = document.getElementById("newMessagesCount");
+
+    if (newMessages.length === 0) {
+        count.textContent = "پیام جدیدی دریافت نکردی.";
+    } else {
+        count.textContent = `${newMessages.length} پیام جدید دریافت کردی.`;
+    }
+
+    if (messages.length > 0) {
+        localStorage.setItem(
+            "lastSeenMessageId",
+            Math.max(lastSeenId, ...messages.map(message => Number(message.id) || 0))
+        );
+    }
+
+} else {
+    document.getElementById("studentContactForm").style.display = "block";
+    document.getElementById("managerInbox").style.display = "none";
+}
+function toggleSettings() {
+    document.getElementById("settingsPanel").classList.toggle("active");
+    document.getElementById("settingsOverlay").classList.toggle("active");
+}
+
+
+
+// کلید اختصاصی تنظیمات هر کاربر
+function getSettingsKey(name) {
+    const currentRole = sessionStorage.getItem("userRole") || "guest";
+    return name + "_" + currentRole;
+}
+
+// تغییر حالت نمایش
+function setTheme(theme) {
+    document.body.classList.toggle("dark-mode", theme === "dark");
+    localStorage.setItem(getSettingsKey("siteTheme"), theme);
+}
+
+// تغییر رنگ اصلی سایت
+function setAccent(color) {
+    document.body.style.setProperty("--main-accent", color);
+    localStorage.setItem(getSettingsKey("siteAccent"), color);
+}
+
+// تغییر اندازه نوشته‌ها
+function setFontSize(size) {
+    document.body.style.fontSize = size;
+    localStorage.setItem(getSettingsKey("siteFontSize"), size);
+}
+
+// بازگرداندن تنظیمات اولیه
+function resetSettings() {
+    localStorage.removeItem(getSettingsKey("siteTheme"));
+    localStorage.removeItem(getSettingsKey("siteAccent"));
+    localStorage.removeItem(getSettingsKey("siteFontSize"));
+
+    document.body.classList.remove("dark-mode");
+    document.body.style.removeProperty("--main-accent");
+    document.body.style.fontSize = "16px";
+}
+
+// بارگذاری تنظیمات ذخیره‌شده
+function loadSettings() {
+    const theme = localStorage.getItem(getSettingsKey("siteTheme"));
+    const fontSize = localStorage.getItem(getSettingsKey("siteFontSize"));
+
+    document.body.classList.toggle("dark-mode", theme === "dark");
+    document.body.style.removeProperty("--main-accent");
+    document.body.style.fontSize = fontSize || "16px";
+}
+
+loadSettings();
+
+
+
+
+
+</script>
+
+</body>
+</html>

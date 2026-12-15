@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامه‌ها و رویدادهای مدرسه</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="admin-header events-header">
+
+    <h1 class="events-page-title">
+        برنامه‌ها و رویدادهای مدرسه
+    </h1>
+
+    <div class="events-header-buttons">
+        <a href="index.html" class="back-link">🏠 صفحه اصلی</a>
+        <a href="login.html" class="back-link">خروج از پنل</a>
+    </div>
+
+</header>
+
+<section class="admin-card" id="eventManager">
+
+    <h2>➕ افزودن رویداد جدید</h2>
+
+    <input type="text" id="eventTitle"
+           placeholder="عنوان رویداد">
+
+    <div class="jalali-date-input">
+
+    <input type="number" id="eventDay"
+           placeholder="روز" min="1" max="31">
+
+    <input type="number" id="eventMonth"
+           placeholder="ماه" min="1" max="12">
+
+    <input type="number" id="eventYear"
+           placeholder="سال" min="1300" max="1500">
+
+</div>
+
+    <textarea id="eventDescription"
+              placeholder="توضیحات رویداد"></textarea>
+
+    <button onclick="saveEvent()">
+        ثبت رویداد
+    </button>
+
+</section>
+
+        <section class="admin-card">
+            <h2>📅 تقویم مدرسه</h2>
+            <p>در این بخش برنامه‌ها و مناسبت‌های مهم مدرسه نمایش داده می‌شوند.</p>
+
+            
+<div class="calendar-box">
+
+    <div class="calendar-header">
+        <button onclick="changeMonth(-1)">❯</button>
+        <h3 id="calendarTitle">تقویم مدرسه</h3>
+        <button onclick="changeMonth(1)">❮</button>
+    </div>
+
+    <div class="calendar-weekdays">
+        <span>شنبه</span>
+        <span>یکشنبه</span>
+        <span>دوشنبه</span>
+        <span>سه‌شنبه</span>
+        <span>چهارشنبه</span>
+        <span>پنجشنبه</span>
+        <span>جمعه</span>
+    </div>
+
+    <div id="calendarDays" class="calendar-days"></div>
+
+</div>
+
+<div id="selectedDayEvents" class="selected-day-events">
+    <p>برای مشاهده رویدادها، یک روز را انتخاب کن.</p>
+</div>
+
+        </section>
+
+        <section class="admin-card">
+            <h2>⭐ رویدادهای آینده</h2>
+
+<div class="event-legend">
+    <div class="legend-item">
+        <span class="legend-dot upcoming"></span>
+        <span>رویداد در پیش رو</span>
+    </div>
+
+    <div class="legend-item">
+        <span class="legend-dot today"></span>
+        <span>رویداد امروز</span>
+    </div>
+
+    <div class="legend-item">
+        <span class="legend-dot past"></span>
+        <span>رویداد برگزار شده</span>
+    </div>
+</div>
+
+            <div id="eventsList">
+                <p>هنوز رویدادی ثبت نشده است.</p>
+            </div>
+        </section>
+
+    </div>
+
+
+<script>
+    const role = sessionStorage.getItem("userRole") || "guest";
+
+function loadSettings() {
+    const theme = localStorage.getItem("siteTheme_" + role);
+    const accent = localStorage.getItem("siteAccent_" + role);
+    const fontSize = localStorage.getItem("siteFontSize_" + role);
+
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    document.body.style.removeProperty("--main-accent");
+
+    if (accent) {
+        document.body.style.setProperty("--main-accent", accent);
+    }
+
+    document.body.style.fontSize = fontSize || "16px";
+}
+
+loadSettings();
+let events = JSON.parse(localStorage.getItem("schoolEvents") || "[]");
+
+const persianCalendar = new Intl.DateTimeFormat(
+    "fa-IR-u-ca-persian",
+    {
+        year: "numeric",
+        month: "numeric",
+        day: "numeric",
+        numberingSystem: "latn"
+    }
+);
+
+function getPersianParts(date) {
+    const parts = persianCalendar.formatToParts(date);
+
+    return {
+        year: Number(parts.find(p => p.type === "year").value),
+        month: Number(parts.find(p => p.type === "month").value),
+        day: Number(parts.find(p => p.type === "day").value)
+    };
+}
+
+function findFirstDay(year, month) {
+    const start = new Date(year + 621, 2, 1);
+
+    for (let i = 0; i < 370; i++) {
+        const date = new Date(
+            start.getFullYear(),
+            start.getMonth(),
+            start.getDate() + i
+        );
+
+        const p = getPersianParts(date);
+
+        if (p.year === year && p.month === month && p.day === 1) {
+            return date;
+        }
+    }
+
+    return null;
+}
+
+function toISODate(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+
+    return `${y}-${m}-${d}`;
+}
+
+function formatNumber(number) {
+    return new Intl.NumberFormat("fa-IR").format(number);
+}
+
+const monthNames = [
+    "فروردین", "اردیبهشت", "خرداد",
+    "تیر", "مرداد", "شهریور",
+    "مهر", "آبان", "آذر",
+    "دی", "بهمن", "اسفند"
+];
+
+const today = getPersianParts(new Date());
+
+let viewYear = today.year;
+let viewMonth = today.month;
+let selectedDate = null;
+
+function renderCalendar() {
+    const title = document.getElementById("calendarTitle");
+    const daysBox = document.getElementById("calendarDays");
+
+    title.textContent =
+        monthNames[viewMonth - 1] + " " + formatNumber(viewYear);
+
+    daysBox.innerHTML = "";
+daysBox.classList.remove("month-changing");
+
+void daysBox.offsetWidth;
+
+daysBox.classList.add("month-changing");
+    const firstDay = findFirstDay(viewYear, viewMonth);
+
+    if (!firstDay) return;
+
+    const firstWeekday = (firstDay.getDay() + 1) % 7;
+
+    for (let i = 0; i < firstWeekday; i++) {
+        const empty = document.createElement("div");
+        daysBox.appendChild(empty);
+    }
+
+    for (let day = 1; day <= 31; day++) {
+        const date = new Date(
+            firstDay.getFullYear(),
+            firstDay.getMonth(),
+            firstDay.getDate() + day - 1
+        );
+
+        const p = getPersianParts(date);
+
+        if (p.month !== viewMonth || p.year !== viewYear) break;
+
+        const isoDate = toISODate(date);
+
+        const button = document.createElement("button");
+        button.textContent = formatNumber(day);
+
+        if (
+            p.year === today.year &&
+            p.month === today.month &&
+            p.day === today.day
+        ) {
+            button.classList.add("today");
+        }
+
+        const jalaliDate =
+    `${p.year}/${String(p.month).padStart(2, "0")}/${String(p.day).padStart(2, "0")}`;
+
+if (events.some(event => event.date === jalaliDate)) {
+    button.classList.add("has-event");
+
+        }
+
+        if (selectedDate === isoDate) {
+            button.style.outline = "3px solid #35a7a0";
+        }
+
+        button.onclick = () => selectDay(isoDate);
+
+        daysBox.appendChild(button);
+    }
+}
+
+function changeMonth(direction) {
+    viewMonth += direction;
+
+    if (viewMonth > 12) {
+        viewMonth = 1;
+        viewYear++;
+    }
+
+    if (viewMonth < 1) {
+        viewMonth = 12;
+        viewYear--;
+    }
+
+    renderCalendar();
+}
+
+function selectDay(isoDate) {
+
+    // پاک کردن هایلایت رویدادهای قبلی
+    document.querySelectorAll(".event-card.calendar-highlight")
+        .forEach(card => {
+            card.classList.remove("calendar-highlight");
+        });
+
+    selectedDate = isoDate;
+    const selectedGregorianDate = new Date(isoDate + "T12:00:00");
+const selectedParts = getPersianParts(selectedGregorianDate);
+
+const jalaliDate =
+    `${selectedParts.year}/${String(selectedParts.month).padStart(2, "0")}/${String(selectedParts.day).padStart(2, "0")}`;
+
+const selected = events.filter(
+    event => event.date === jalaliDate
+);
+
+    const box = document.getElementById("selectedDayEvents");
+
+    const date = new Date(isoDate + "T12:00:00");
+
+    const formattedDate = new Intl.DateTimeFormat(
+        "fa-IR-u-ca-persian",
+        {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        }
+    ).format(date);
+
+    box.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "رویدادهای " + formattedDate;
+    box.appendChild(heading);
+
+    if (selected.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "برای این روز رویدادی ثبت نشده است.";
+        box.appendChild(message);
+    } else {
+        selected.forEach(event => {
+            const item = document.createElement("div");
+
+            const title = document.createElement("h4");
+            title.textContent = event.title;
+
+            const description = document.createElement("p");
+            description.textContent = event.description;
+
+            item.append(title, description);
+            box.appendChild(item);
+        });
+    }
+
+    renderCalendar();
+    const matchingCards = document.querySelectorAll(
+    `.event-card[data-date="${jalaliDate}"]`
+);
+
+if (matchingCards.length > 0) {
+    matchingCards.forEach(card => {
+        card.classList.add("calendar-highlight");
+
+        card.addEventListener("click", () => {
+            card.classList.remove("calendar-highlight");
+        }, { once: true });
+    });
+
+    matchingCards[0].scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+}
+
+function saveEvent() {
+    const title = document.getElementById("eventTitle").value.trim();
+    const day = Number(document.getElementById("eventDay").value);
+    const month = Number(document.getElementById("eventMonth").value);
+    const year = Number(document.getElementById("eventYear").value);
+    const description = document.getElementById("eventDescription").value.trim();
+
+    if (!title || !description ||
+        !document.getElementById("eventDay").value ||
+        !document.getElementById("eventMonth").value ||
+        !document.getElementById("eventYear").value) {
+        alert("لطفاً همه قسمت‌ها را تکمیل کنید.");
+        return;
+    }
+
+    if (month < 1 || month > 12 ||
+        day < 1 || day > (month <= 6 ? 31 : month <= 11 ? 30 : 30) ||
+        year < 1300 || year > 1500) {
+        alert("تاریخ شمسی معتبر نیست.");
+        return;
+    }
+
+    const date = `${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`;
+
+    events.push({
+    id: Date.now().toString(),
+    title: title,
+    date: date,
+    description: description,
+    reactions: {}
+});
+
+    localStorage.setItem("schoolEvents", JSON.stringify(events));
+
+    document.getElementById("eventTitle").value = "";
+    document.getElementById("eventDay").value = "";
+    document.getElementById("eventMonth").value = "";
+    document.getElementById("eventYear").value = "";
+    document.getElementById("eventDescription").value = "";
+
+    showEvents();
+    renderCalendar();
+
+    alert("رویداد با موفقیت ثبت شد!");
+}
+
+
+function showEvents() {
+    const list = document.getElementById("eventsList");
+    list.innerHTML = "";
+
+    if (events.length === 0) {
+        list.innerHTML = "<p>هنوز رویدادی ثبت نشده است.</p>";
+        return;
+    }
+
+    const todayParts = getPersianParts(new Date());
+
+const todayValue =
+    todayParts.year * 10000 +
+    todayParts.month * 100 +
+    todayParts.day;
+
+events.sort((a, b) => {
+    const [yearA, monthA, dayA] = a.date.split("/").map(Number);
+    const [yearB, monthB, dayB] = b.date.split("/").map(Number);
+
+    const valueA = yearA * 10000 + monthA * 100 + dayA;
+    const valueB = yearB * 10000 + monthB * 100 + dayB;
+
+    const pastA = valueA < todayValue;
+    const pastB = valueB < todayValue;
+
+    if (pastA !== pastB) {
+        return pastA ? 1 : -1;
+    }
+
+    return valueA - valueB;
+});
+    const role = sessionStorage.getItem("userRole");
+
+    events.forEach((event, index) => {
+        const card = document.createElement("div");
+card.className = "event-card";
+card.style.cursor = "pointer";
+
+card.addEventListener("click", (e) => {
+    if (e.target.closest("button")) return;
+
+    openEventPanel(event);
+});
+        card.dataset.date = event.date;
+
+const parts = event.date.split("/").map(Number);
+
+const statusYear = parts[0];
+const statusMonth = parts[1];
+const statusDay = parts[2];
+
+const todayParts = getPersianParts(new Date());
+
+const eventValue =
+    statusYear * 10000 +
+    statusMonth * 100 +
+    statusDay;
+
+const todayValue =
+    todayParts.year * 10000 +
+    todayParts.month * 100 +
+    todayParts.day;
+
+if (eventValue === todayValue) {
+    card.classList.add("status-today");
+} else if (eventValue < todayValue) {
+    card.classList.add("status-past");
+} else {
+    card.classList.add("status-upcoming");
+    console.log("کلاس نهایی کارت:", card.className);
+}
+        const heading = document.createElement("h3");
+        heading.textContent = event.title;
+
+        const date = document.createElement("p");
+        
+
+const [eventYear, eventMonth, eventDay] = event.date.split("/");
+
+date.textContent = "📅 تاریخ: " +
+    formatNumber(eventDay) + " " +
+    monthNames[Number(eventMonth) - 1] + " " +
+    formatNumber(eventYear);
+
+        const description = document.createElement("p");
+description.className = "event-description";
+description.textContent = event.description;
+
+        card.append(heading, date, description);
+
+        if (role === "manager") {
+            const editButton = document.createElement("button");
+            editButton.textContent = "✏️ ویرایش";
+            editButton.onclick = () => editEvent(index);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "🗑️ حذف";
+            deleteButton.onclick = () => deleteEvent(index);
+
+            card.append(editButton, deleteButton);
+        }
+
+        list.appendChild(card);
+    });
+}
+function editEvent(index) {
+    const event = events[index];
+
+    const newTitle = prompt("عنوان جدید رویداد:", event.title);
+    if (newTitle === null || !newTitle.trim()) return;
+
+    const newDate = prompt("تاریخ جدید (مثلاً 2026-12-20):", event.date);
+    if (newDate === null || !newDate.trim()) return;
+
+    const newDescription = prompt("توضیحات جدید:", event.description);
+    if (newDescription === null || !newDescription.trim()) return;
+
+    event.title = newTitle.trim();
+    event.date = newDate.trim();
+    event.description = newDescription.trim();
+
+    localStorage.setItem("schoolEvents", JSON.stringify(events));
+
+    showEvents();
+    renderCalendar();
+
+    if (selectedDate) {
+        selectDay(selectedDate);
+    }
+}
+
+function deleteEvent(index) {
+    if (!confirm("آیا از حذف این رویداد مطمئن هستید؟")) return;
+
+    events.splice(index, 1);
+
+    localStorage.setItem("schoolEvents", JSON.stringify(events));
+
+    showEvents();
+    renderCalendar();
+
+    if (selectedDate) {
+        selectDay(selectedDate);
+    }
+}
+
+
+if (role !== "manager") {
+    document.getElementById("eventManager").style.display = "none";
+}
+showEvents();
+renderCalendar();
+
+let selectedReaction = null;
+let currentEventId = null;
+
+function openEventPanel(event) {
+
+    currentEventId = event.id;
+    selectedReaction = null;
+
+    document.querySelectorAll(".reaction-emojis button")
+        .forEach(btn => btn.classList.remove("selected"));
+
+    document.getElementById("detailTitle").textContent = event.title;
+    document.getElementById("detailDate").textContent = event.date;
+    document.getElementById("detailDescription").textContent = event.description;
+
+    const statsBox = document.getElementById("reactionStats");
+    const statsList = document.getElementById("reactionStatsList");
+
+    const role = sessionStorage.getItem("userRole");
+
+    if (role === "manager") {
+        statsBox.style.display = "block";
+        statsList.innerHTML = "";
+
+        const reactions = event.reactions || {};
+        const emojis = ["😍", "👍", "❤️", "⭐", "🔥", "😊", "🎉", "💡", "👏", "😕"];
+
+        emojis.forEach(emoji => {
+            const item = document.createElement("div");
+            item.className = "reaction-stat-item";
+
+            item.innerHTML = `
+                <span>${emoji}</span>
+                <strong>${reactions[emoji] || 0}</strong>
+            `;
+
+            statsList.appendChild(item);
+        });
+
+    } else {
+        statsBox.style.display = "none";
+    }
+
+    document.getElementById("eventDetailsPanel").classList.add("active");
+}
+
+function selectReaction(button) {
+
+    document.querySelectorAll(".reaction-emojis button")
+        .forEach(btn => btn.classList.remove("selected"));
+
+    button.classList.add("selected");
+    selectedReaction = button.textContent;
+}
+
+function sendReaction() {
+
+    if (!selectedReaction) {
+        alert("لطفاً ابتدا یک ایموجی انتخاب کن.");
+        return;
+    }
+
+    if (!currentEventId) {
+        alert("ابتدا یک رویداد را انتخاب کن.");
+        return;
+    }
+
+    const event = events.find(e => e.id === currentEventId);
+
+    if (!event) return;
+
+    if (!event.reactions) {
+        event.reactions = {};
+    }
+
+    const role = sessionStorage.getItem("userRole");
+    const userKey = role + "_reaction_" + currentEventId;
+
+    if (localStorage.getItem(userKey)) {
+        alert("شما قبلاً برای این رویداد نظر داده‌اید.");
+        return;
+    }
+
+    event.reactions[selectedReaction] =
+        (event.reactions[selectedReaction] || 0) + 1;
+
+    localStorage.setItem("schoolEvents", JSON.stringify(events));
+    localStorage.setItem(userKey, selectedReaction);
+
+    alert("نظر شما با موفقیت ثبت شد! 🌟");
+
+    selectedReaction = null;
+
+    document.querySelectorAll(".reaction-emojis button")
+        .forEach(btn => btn.classList.remove("selected"));
+
+    if (role === "manager") {
+        openEventPanel(event);
+    }
+}
+
+function closeEventPanel() {
+    document.getElementById("eventDetailsPanel").classList.remove("active");
+}
+
+document.addEventListener("click", function(event) {
+    const panel = document.getElementById("eventDetailsPanel");
+
+    if (
+        panel.classList.contains("active") &&
+        !panel.contains(event.target) &&
+        !event.target.closest(".event-card")
+    ) {
+        closeEventPanel();
+    }
+});
+</script>
+
+<div id="eventDetailsPanel" class="event-details-panel">
+    <button class="close-details" onclick="closeEventPanel()">×</button>
+<div class="detail-top">
+    <span class="detail-icon">📅</span>
+    <span>جزئیات رویداد</span>
+</div>
+    <h2 id="detailTitle"></h2>
+
+    <p id="detailDate" class="detail-date"></p>
+
+        <div class="detail-divider"></div>
+
+    <p id="detailDescription"></p>
+
+    <!-- بخش نظرات -->
+    <div class="reaction-section">
+
+        <h3>💬 نظرت درباره مدرسه چیه؟</h3>
+
+        <p>فقط یکی از احساسات زیر رو انتخاب کن.</p>
+
+        <div class="reaction-emojis">
+            <button onclick="selectReaction(this)">😍</button>
+            <button onclick="selectReaction(this)">👍</button>
+            <button onclick="selectReaction(this)">❤️</button>
+            <button onclick="selectReaction(this)">⭐</button>
+            <button onclick="selectReaction(this)">🔥</button>
+
+            <button onclick="selectReaction(this)">😊</button>
+            <button onclick="selectReaction(this)">🎉</button>
+            <button onclick="selectReaction(this)">💡</button>
+            <button onclick="selectReaction(this)">👏</button>
+            <button onclick="selectReaction(this)">😕</button>
+        </div>
+
+        <button class="send-reaction" onclick="sendReaction()">
+            ارسال احساس
+        </button>
+
+    </div>
+    <div id="reactionStats" class="reaction-stats" style="display:none;">
+
+    <div class="detail-divider"></div>
+
+    <h3>📊 آمار نظرات</h3>
+
+    <div id="reactionStatsList"></div>
+
+</div>
+</div>
+</body>
+</html>

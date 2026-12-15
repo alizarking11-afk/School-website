@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صندوق پیام‌های مدیر</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .messages-page {
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .messages-hero {
+            width: 90%;
+            margin: 35px auto;
+            padding: 35px;
+            border-radius: 24px;
+            color: white;
+            background: linear-gradient(120deg, #0756a5, #159bd5);
+            box-shadow: 0 12px 30px rgba(20, 100, 170, .18);
+        }
+
+        .messages-hero h1 {
+            margin: 0 0 12px;
+            font-size: 28px;
+        }
+
+        .messages-hero p {
+            margin: 0;
+            opacity: .9;
+            line-height: 2;
+        }
+
+        .messages-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .messages-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .message-count {
+            background: white;
+            padding: 15px 22px;
+            border-radius: 15px;
+            color: #174875;
+            box-shadow: 0 5px 20px rgba(23,54,92,.07);
+            font-weight: bold;
+        }
+
+        .messages-search {
+            flex: 1;
+            min-width: 220px;
+            max-width: 450px;
+            padding: 14px 18px;
+            border: 1px solid #d5e6f7;
+            border-radius: 13px;
+            background: white;
+            font-family: Tahoma;
+            outline: none;
+        }
+
+        .messages-search:focus {
+            border-color: #2878c8;
+        }
+
+        .clear-messages {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 12px;
+            background: #e74c3c;
+            color: white;
+            font-family: Tahoma;
+            cursor: pointer;
+        }
+
+        .message-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .message-card {
+            background: white;
+            border-right: 5px solid #2878c8;
+            border-radius: 18px;
+            padding: 23px;
+            box-shadow: 0 8px 25px rgba(23,54,92,.08);
+            transition: .25s;
+            overflow-wrap: anywhere;
+        }
+
+        .message-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 13px 30px rgba(23,54,92,.13);
+        }
+
+        .message-card h3 {
+            color: #1760a8;
+            margin: 0 0 18px;
+            font-size: 19px;
+        }
+
+        .message-info {
+            color: #617991;
+            line-height: 2.2;
+            font-size: 14px;
+        }
+
+        .message-text {
+            background: #f1f7fd;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            color: #294d6e;
+            line-height: 2;
+            white-space: pre-wrap;
+        }
+
+        .delete-message {
+            margin-top: 18px;
+            padding: 10px 17px;
+            border: none;
+            border-radius: 10px;
+            background: #fff0ef;
+            color: #d94336;
+            font-family: Tahoma;
+            cursor: pointer;
+        }
+
+        .delete-message:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .empty-messages {
+            background: white;
+            padding: 45px 20px;
+            text-align: center;
+            border-radius: 20px;
+            color: #7890a8;
+            line-height: 2;
+        }
+
+        @media (max-width: 600px) {
+            .messages-hero {
+                padding: 25px;
+            }
+
+            .messages-hero h1 {
+                font-size: 22px;
+            }
+
+            .messages-toolbar {
+                align-items: stretch;
+            }
+
+            .messages-search {
+                max-width: none;
+            }
+            /* تم شب صندوق پیام مدیر */
+
+body.dark-mode {
+    background: linear-gradient(135deg, #101c2b, #17283b) !important;
+    color: #e6edf5 !important;
+}
+
+body.dark-mode .header,
+body.dark-mode .message-count,
+body.dark-mode .message-card,
+body.dark-mode .empty-messages {
+    background: #1c2b3d !important;
+    color: #e6edf5 !important;
+    border-color: #344b63 !important;
+}
+
+body.dark-mode .message-card h3 {
+    color: #8bc7ff !important;
+}
+
+body.dark-mode .message-info {
+    color: #bdcddd !important;
+}
+
+body.dark-mode .message-text {
+    background: #263b52 !important;
+    color: #e6edf5 !important;
+}
+
+body.dark-mode .messages-search {
+    background: #263b52 !important;
+    color: white !important;
+    border-color: #49627d !important;
+}
+
+body.dark-mode .messages-search::placeholder {
+    color: #a9bbce !important;
+}
+
+body.dark-mode .menu a {
+    color: #e6edf5 !important;
+}
+
+body.dark-mode .menu a:hover {
+    background: var(--main-accent, #1760a8) !important;
+    color: white !important;
+}
+
+body.dark-mode .clear-messages {
+    background: #b83d43 !important;
+}
+
+body.dark-mode .delete-message {
+    background: #493039 !important;
+    color: #ff9a9f !important;
+}
+
+body.dark-mode .delete-message:hover {
+    background: #c94350 !important;
+    color: white !important;
+}
+
+/* هماهنگی رنگ اصلی */
+.message-card {
+    border-right-color: var(--main-accent, #2878c8);
+}
+
+.message-card h3 {
+    color: var(--main-accent, #1760a8);
+}
+        }
+        /* اصلاح رنگ کارت‌های پیام در حالت شب */
+body.dark-mode .message-grid .message-card {
+    background: #1c2b3d !important;
+    color: #e6edf5 !important;
+    border: 1px solid #344b63 !important;
+}
+
+body.dark-mode .message-card h3,
+body.dark-mode .message-card p,
+body.dark-mode .message-card span,
+body.dark-mode .message-card .message-info {
+    color: #e6edf5 !important;
+}
+
+body.dark-mode .message-card .message-text {
+    background: #263b52 !important;
+    color: #e6edf5 !important;
+}
+
+body.dark-mode .message-card .delete-message {
+    background: #493039 !important;
+    color: #ff9a9f !important;
+}
+    </style>
+</head>
+
+<body class="messages-page">
+
+<header class="header">
+    <div class="logo">📩 صندوق پیام‌های مدیر</div>
+
+    <nav class="menu">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="index.html#contact">ارتباط با مدرسه</a>
+    </nav>
+</header>
+
+<section class="messages-hero">
+    <h1>صندوق پیام‌های مدرسه</h1>
+    <p>
+        در این بخش می‌توانید پیام‌ها، پرسش‌ها و پیشنهادهای
+        ارسال‌شده به مدرسه را مشاهده و مدیریت کنید.
+    </p>
+</section>
+
+<main class="messages-container">
+
+    <div class="messages-toolbar">
+        <div class="message-count" id="messageCount">
+            تعداد پیام‌ها: ۰
+        </div>
+
+        <input
+            type="text"
+            id="searchMessages"
+            class="messages-search"
+            placeholder="🔍 جست‌وجو در پیام‌ها..."
+        >
+
+        <button class="clear-messages" onclick="clearAllMessages()">
+            پاک کردن همه پیام‌ها
+        </button>
+    </div>
+
+    <div id="messagesList" class="message-grid"></div>
+
+</main>
+
+<script>
+if (sessionStorage.getItem("userRole") !== "manager") {
+    alert("دسترسی فقط برای مدیر مجاز است.");
+    window.location.href = "login.html";
+}
+const role = sessionStorage.getItem("userRole") || "guest";
+
+function loadSettings() {
+    const theme = localStorage.getItem("siteTheme_" + role);
+    const accent = localStorage.getItem("siteAccent_" + role);
+    const fontSize = localStorage.getItem("siteFontSize_" + role);
+
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    document.body.style.removeProperty("--main-accent");
+
+    if (accent) {
+        document.body.style.setProperty("--main-accent", accent);
+    }
+
+    document.body.style.fontSize = fontSize || "16px";
+}
+
+loadSettings();
+let messages = JSON.parse(
+    localStorage.getItem("schoolMessages") || "[]"
+);
+
+const list = document.getElementById("messagesList");
+const count = document.getElementById("messageCount");
+const search = document.getElementById("searchMessages");
+
+function renderMessages(filter = "") {
+    list.innerHTML = "";
+
+    count.textContent = "تعداد پیام‌ها: " + messages.length;
+
+    const filtered = messages
+        .map((message, index) => ({ message, index }))
+        .filter(item => {
+            const m = item.message;
+            const content = [
+                m.name, m.email, m.subject, m.text
+            ].join(" ").toLowerCase();
+
+            return content.includes(filter.toLowerCase());
+        });
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-messages";
+        empty.textContent = messages.length === 0
+            ? "📭 هنوز هیچ پیامی دریافت نشده است."
+            : "پیامی با این عبارت پیدا نشد.";
+
+        list.appendChild(empty);
+        return;
+    }
+
+    filtered.forEach(({ message, index }) => {
+        const card = document.createElement("article");
+        card.className = "message-card";
+
+        const title = document.createElement("h3");
+        title.textContent = "📨 " + message.subject;
+
+        const info = document.createElement("div");
+        info.className = "message-info";
+
+        const name = document.createElement("p");
+        name.textContent = "👤 نام: " + message.name;
+
+        const email = document.createElement("p");
+        email.textContent = "✉️ ایمیل: " + message.email;
+
+        const date = document.createElement("p");
+        date.textContent = "📅 تاریخ: " + message.date;
+
+        const text = document.createElement("div");
+        text.className = "message-text";
+        text.textContent = message.text;
+
+        const remove = document.createElement("button");
+        remove.className = "delete-message";
+        remove.textContent = "حذف این پیام";
+        remove.onclick = () => deleteMessage(index);
+
+        info.append(name, email, date);
+        card.append(title, info, text, remove);
+        list.appendChild(card);
+    });
+}
+
+function deleteMessage(index) {
+    if (!confirm("آیا از حذف این پیام مطمئن هستید؟")) return;
+
+    messages.splice(index, 1);
+    saveMessages();
+}
+
+function clearAllMessages() {
+    if (messages.length === 0) return;
+
+    if (!confirm("آیا می‌خواهید تمام پیام‌ها پاک شوند؟")) return;
+
+    messages = [];
+    saveMessages();
+}
+
+function saveMessages() {
+    localStorage.setItem(
+        "schoolMessages",
+        JSON.stringify(messages)
+    );
+
+    renderMessages(search.value);
+}
+
+search.addEventListener("input", () => {
+    renderMessages(search.value);
+});
+
+renderMessages();
+</script>
+
+</body>
+</html>
