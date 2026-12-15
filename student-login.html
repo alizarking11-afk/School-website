@@ -108,9 +108,9 @@ function checkStudentPassword() {
     const password = document.getElementById("studentPassword").value;
 
     if (password === "student123") {
-        sessionStorage.setItem("userRole", "student");
-        window.location.href = "index.html";
-    } else {
+    sessionStorage.setItem("userRole", "student");
+    window.location.href = "index.html";
+} else {
         alert("رمز عبور اشتباه است!");
     }
 }
